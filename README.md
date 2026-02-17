@@ -50,16 +50,19 @@ A modern, role-based inventory management application built with **Next.js 15**,
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/yourusername/simple-inventory-system.git
+    git clone https://github.com/rahul-younas/simple-inventory-management-system
     cd simple-inventory-system
     ```
 
 2.  **Install dependencies:**
     ```bash
     npm install
+    ```
     OR
+    ```bash
     npm i
     ```
+
 
 3.  **Configure Environment Variables:**
     Create a `.env.local` file in the root directory:
@@ -116,6 +119,5 @@ Use these accounts to test different roles:
 ## 📄 Documentation
 
 For technical diagrams and design documentation, please refer to:
-*   `3_FinalReport.docx`: Contains data for DFD, ERD, and Gantt charts.
 *   `README.md`: Complete documentation of the project.
 

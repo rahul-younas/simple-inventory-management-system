@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -9,7 +9,7 @@ import Button from '../../../components/ui/Button';
 import Input from '../../../components/ui/Input';
 import Select from '../../../components/ui/Select';
 
-export default function AssetsPage() {
+function AssetsContent() {
     const { data: session } = useSession();
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -154,7 +154,7 @@ export default function AssetsPage() {
                 {(search || category || location || status) && (
                     <div className="mt-4 flex justify-end">
                         <Button variant="ghost" size="sm" onClick={clearFilters} className="text-slate-500">
-                            Clear Filters
+                             Clear Filters
                         </Button>
                     </div>
                 )}
@@ -169,5 +169,17 @@ export default function AssetsPage() {
                 isLoading={isLoading}
             />
         </div>
+    );
+}
+
+export default function AssetsPage() {
+    return (
+        <Suspense fallback={
+            <div className="flex h-[50vh] items-center justify-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-800"></div>
+            </div>
+        }>
+            <AssetsContent />
+        </Suspense>
     );
 }
